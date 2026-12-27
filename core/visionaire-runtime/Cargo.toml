@@ -1,0 +1,23 @@
+[package]
+name = "visionaire-runtime"
+description = "Runs what the app asks for: files, searching, scripts, on threads beside the window"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+visionaire-app = { path = "../visionaire-app" }
+visionaire-text = { path = "../visionaire-text" }
+crux_core.workspace = true
+ignore.workspace = true
+libc.workspace = true
+memchr.workspace = true
+notify.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

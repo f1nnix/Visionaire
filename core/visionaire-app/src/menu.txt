@@ -1,0 +1,221 @@
+File
+	New Tab | file.new | cmd+n
+	New Window | file.new-window | shift+cmd+n
+	Open… | file.open | cmd+o
+	Open Quickly… | file.quick | shift+cmd+o
+	Open Folder… | file.open-folder | alt+cmd+o
+	Open Recent @recent
+	-
+	Close Tab | file.close | cmd+w
+	Close Window | file.close-window | shift+cmd+w
+	Close Other Tabs | file.close-others
+	Reopen Closed Tab | file.reopen | shift+cmd+t
+	Save | file.save | cmd+s
+	Save As… | file.save-as | shift+cmd+s
+	Save All | file.save-all | alt+cmd+s
+	Revert to Saved | file.revert
+	-
+	Show in Finder | file.reveal
+	Copy Path | file.copy-path
+	Share… | shell.share
+	-
+	Import Settings… | file.import-settings
+	Export Settings… | file.export-settings
+	-
+	Print… | shell.print | cmd+p
+Edit
+	Undo | edit.undo | cmd+z
+	Redo | edit.redo | shift+cmd+z
+	-
+	Cut | edit.cut | cmd+x
+	Copy | edit.copy | cmd+c
+	Copy with Style | edit.copy-style | shift+cmd+c
+	Paste | edit.paste | cmd+v
+	Paste Exactly | edit.paste-exactly | alt+shift+cmd+v
+	Delete | edit.delete
+	-
+	Select
+		Select All | edit.select-all | cmd+a
+		Select Word | select.word | cmd+d
+		Select Line | select.line
+		Select inside Brackets | select.brackets | ctrl+shift+cmd+right
+		-
+		Add Next Same Word | select.next-same | ctrl+cmd+d
+		Select All Same Words | select.all-same | ctrl+cmd+g
+		Add Caret Above | select.column-up | ctrl+shift+up
+		Add Caret Below | select.column-down | ctrl+shift+down
+		Split Selection by Lines | select.split | shift+cmd+l
+		One Caret | select.one
+	Complete | edit.complete | ctrl+space
+	Insert Unicode Character… | palette.unicode
+	Edit Color Code… | shell.color
+	-
+	Spelling and Grammar
+		Show Spelling and Grammar | shell.spelling-panel | cmd+:
+		Check Document Now | shell.spelling-next | cmd+;
+		-
+		Check Spelling While Typing | doc.spell
+	Substitutions
+		Smart Quotes | set.smart_quotes
+		Smart Dashes | set.smart_dashes
+		Links | set.links
+	Speech
+		Start Speaking | shell.speak
+		Stop Speaking | shell.speak-stop
+View
+	Quick Actions… | palette.commands | cmd+k
+	-
+	File Browser | view.files | ctrl+cmd+1
+	Find in Folder | view.folder-find | ctrl+cmd+2
+	Hide Sidebar | view.sidebar | ctrl+cmd+s
+	Inspector | view.inspector | cmd+i
+	Document Info | view.inspector-info
+	Outline | view.inspector-outline
+	Warnings | view.inspector-warnings
+	-
+	Line Numbers | set.line_numbers
+	Status Bar | set.status_bar
+	Invisibles | set.invisibles | shift+cmd+i
+	Indent Guides | set.guides
+	Page Guide | set.page_guide
+	Wrap Lines | doc.wrap | alt+cmd+l
+	-
+	Fold
+		Fold | fold.fold | alt+cmd+[
+		Unfold | fold.unfold | alt+cmd+]
+		Fold All | fold.all | alt+shift+cmd+[
+		Unfold All | fold.none | alt+shift+cmd+]
+		-
+		Fold Level 1 | fold.level 1
+		Fold Level 2 | fold.level 2
+		Fold Level 3 | fold.level 3
+		Fold Comments | fold.comments
+	-
+	Split Editor | view.split
+	Split Down | view.split-down
+	Close Split | view.split-close
+	Next Editor | view.split-next | ctrl+cmd+right
+	Previous Editor | view.split-prev | ctrl+cmd+left
+	-
+	Enter Full Screen | shell.fullscreen | ctrl+cmd+f
+Text
+	Shift Right | text.right | cmd+]
+	Shift Left | text.left | cmd+[
+	-
+	Toggle Comment | text.comment | cmd+/
+	Comment
+		Line Comment | text.comment-line
+		Block Comment | text.comment-block | alt+cmd+/
+		Uncomment | text.uncomment
+	Lines
+		Move Up | lines.up | ctrl+cmd+up
+		Move Down | lines.down | ctrl+cmd+down
+		-
+		Sort | lines.sort
+		Sort Descending | lines.sort-down
+		Sort by Pattern… | shell.sort
+		Reverse | lines.reverse
+		Shuffle | lines.shuffle
+		Delete Duplicates | lines.unique
+		-
+		Duplicate | lines.duplicate | shift+cmd+d
+		Delete | lines.delete | shift+cmd+k
+		Join | lines.join | shift+cmd+j
+	Transform
+		Upper Case | transform.upper | ctrl+shift+cmd+u
+		Lower Case | transform.lower
+		Capitalize | transform.capitalize
+		-
+		camelCase | transform.camel
+		PascalCase | transform.pascal
+		snake_case | transform.snake
+		-
+		Full Width | transform.full-width
+		Half Width | transform.half-width
+		-
+		URL Encode | transform.url-encode
+		URL Decode | transform.url-decode
+	Unicode Normalization
+		NFC | transform.nfc
+		NFD | transform.nfd
+		NFKC | transform.nfkc
+		NFKD | transform.nfkd
+		NFKC Casefold | transform.nfkc-casefold
+		Modified NFC | transform.modified-nfc
+		Modified NFD | transform.modified-nfd
+	Surround
+		Quotes " " | surround "|"
+		Apostrophes ' ' | surround '|'
+		Backticks ` ` | surround `|`
+		Round Brackets ( ) | surround (|)
+		Square Brackets [ ] | surround [|]
+		Curly Brackets { } | surround {|}
+		Other… | palette.surround
+	Indentation
+		To Spaces | text.to-spaces
+		To Tabs | text.to-tabs
+	Trim Trailing Spaces | text.trim
+	-
+	Snippets @snippets
+	Character Info | shell.character | ctrl+shift+cmd+c
+	Count Characters | shell.count
+Format
+	Line Endings @eols
+	Text Encoding @encodings
+	Reopen with Encoding @reinterpret
+	Syntax @syntaxes
+	Color Again | format.relex | alt+cmd+r
+	-
+	Font
+		Monospaced | doc.mono
+		Proportional | doc.standard
+		-
+		Bigger | format.bigger | cmd+=
+		Smaller | format.smaller | cmd+-
+		Actual Size | format.actual | cmd+0
+		-
+		Ligatures | set.ligatures
+	Theme @themes
+	Tab Width
+		2 | doc.tab 2
+		3 | doc.tab 3
+		4 | doc.tab 4
+		8 | doc.tab 8
+	Indent with Spaces | doc.spaces
+	-
+	Prevent Editing | doc.lock
+Find
+	Find… | find.open | cmd+f
+	Find and Replace… | find.replace-open | alt+cmd+f
+	Find Next | find.next | cmd+g
+	Find Previous | find.prev | shift+cmd+g
+	-
+	Select All Found | find.select-all
+	Highlight Found | find.highlight
+	Remove Highlight | find.unhighlight
+	Use Selection for Find | find.use | cmd+e
+	Use Selection for Replace | find.use-replace
+	Jump to Selection | find.reveal | cmd+j
+	-
+	Replace | find.replace
+	Replace and Find | find.replace-next
+	Replace All | find.replace-all
+	Multiple Replace… | shell.multi
+	-
+	Find in Folder… | find.folder | shift+cmd+f
+	-
+	Go to Line… | palette.line | cmd+l
+	Go to Symbol… | palette.symbols | shift+cmd+r
+	Next Symbol | find.symbol-next | alt+cmd+down
+	Previous Symbol | find.symbol-prev | alt+cmd+up
+	Next Bracket | find.bracket | ctrl+m
+Window
+	Next Tab | tab.next | shift+cmd+]
+	Previous Tab | tab.prev | shift+cmd+[
+	Move Tab to New Window | tab.detach
+	Merge All Windows | tab.merge
+	-
+	Keep on Top | shell.on-top
+	Console | shell.console | alt+shift+cmd+c
+	-
+Scripts @scripts

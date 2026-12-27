@@ -1,0 +1,30 @@
+[package]
+name = "visionaire-ffi"
+description = "The core for a native shell, through UniFFI"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "visionaire_ffi"
+crate-type = ["staticlib", "rlib"]
+
+[[bin]]
+name = "uniffi-bindgen-swift"
+path = "src/bin/uniffi-bindgen-swift.rs"
+required-features = ["cli"]
+
+[features]
+cli = ["uniffi/cli"]
+
+[dependencies]
+visionaire-app = { path = "../visionaire-app" }
+visionaire-runtime = { path = "../visionaire-runtime" }
+visionaire-text = { path = "../visionaire-text" }
+parking_lot.workspace = true
+serde_json.workspace = true
+uniffi.workspace = true
+
+[lints]
+workspace = true

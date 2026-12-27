@@ -1,0 +1,6 @@
+The word lists, file names, outline patterns and completions of a part of the
+languages in all.jsonl are made from the syntax definitions of CotEditor
+(https://coteditor.com), © 2005-2009 nakamuxu, © 2011, 2014 usami-k,
+© 2013-2026 1024jp, licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0). They were changed into
+Visionaire's own format by build.py.

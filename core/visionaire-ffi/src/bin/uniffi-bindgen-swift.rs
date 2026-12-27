@@ -1,0 +1,4 @@
+//! Writes the Swift bindings from the built library.
+fn main() {
+    uniffi::uniffi_bindgen_swift()
+}

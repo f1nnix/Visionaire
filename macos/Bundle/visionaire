@@ -1,0 +1,44 @@
+#!/bin/sh
+# Opens files in Visionaire.
+usage='visionaire [-n] [file[:line[:column]] | folder] …
+  -n  in a new window
+  -   what comes in: ls | visionaire -'
+# Every byte with a percent sign.
+encode() { printf %s "$1" | od -An -v -tx1 | tr -d ' \n' | sed 's/../%&/g'; }
+new=
+app=$(dirname "$0")
+[ -L "$0" ] && app=$(dirname "$(readlink "$0")")
+app=$(cd "$app/../.." && pwd)
+[ $# -eq 0 ] && exec open -a "$app"
+for a in "$@"; do
+  line= column=
+  case "$a" in
+    -h | --help) echo "$usage"; exit ;;
+    -n | --new) new=1; continue ;;
+    -)
+      a=$(mktemp -d)/input.txt
+      cat > "$a"
+      ;;
+    -*) echo "$usage" >&2; exit 2 ;;
+  esac
+  if [ ! -e "$a" ]; then
+    case "$a" in
+      *:*[0-9])
+        rest=${a##*:} name=${a%:*}
+        if [ -z "$(printf %s "$rest" | tr -d 0-9)" ]; then
+          line=$rest
+          before=${name##*:}
+          if [ ! -e "$name" ] && [ "$before" != "$name" ] && [ -n "$before" ] && [ -z "$(printf %s "$before" | tr -d 0-9)" ]; then
+            column=$line line=$before name=${name%:*}
+          fi
+          a=$name
+        fi
+        ;;
+    esac
+  fi
+  # A new file is made, as an editor in Terminal does.
+  [ -e "$a" ] || : > "$a" || exit 1
+  if [ -d "$a" ]; then a=$(cd "$a" && pwd); else a=$(cd "$(dirname "$a")" && pwd)/$(basename "$a"); fi
+  open -a "$app" "visionaire://open?path=$(encode "$a")&line=$line&column=$column&new=$new"
+  new=
+done

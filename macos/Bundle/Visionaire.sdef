@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<dictionary title="Visionaire">
+	<suite name="Visionaire" code="Visi" description="Documents and commands.">
+		<command name="count" code="corecnte" description="Count documents.">
+			<cocoa class="NSCountCommand"/>
+			<direct-parameter type="specifier" requires-access="r"/>
+			<parameter name="each" code="kocl" type="type" optional="yes" hidden="yes"><cocoa key="ObjectClass"/></parameter>
+			<result type="integer"/>
+		</command>
+		<command name="make" code="corecrel" description="Make a new document.">
+			<cocoa class="VisionaireMake"/>
+			<parameter name="new" code="kocl" type="type"><cocoa key="ObjectClass"/></parameter>
+			<parameter name="with properties" code="prdt" type="record" optional="yes"><cocoa key="KeyDictionary"/></parameter>
+			<result type="specifier"/>
+		</command>
+		<command name="save" code="coresave" description="Save a document.">
+			<cocoa class="NSScriptCommand"/>
+			<direct-parameter type="document"/>
+		</command>
+		<command name="close" code="coreclos" description="Close a document. It asks about changes as the program does.">
+			<cocoa class="NSScriptCommand"/>
+			<direct-parameter type="document"/>
+		</command>
+		<command name="run command" code="VisiRunC" description="Do what a menu item does. The names are those in the settings file: “text.comment”, “lines.sort”, “fold.all”.">
+			<cocoa class="VisionaireRun"/>
+			<direct-parameter type="text"/>
+			<parameter name="in" code="InDo" type="document" optional="yes"><cocoa key="Document"/></parameter>
+			<parameter name="with" code="With" type="text" optional="yes"><cocoa key="Argument"/></parameter>
+		</command>
+		<class name="application" code="capp">
+			<cocoa class="NSApplication"/>
+			<property name="name" code="pnam" type="text" access="r"/>
+			<property name="frontmost" code="pisf" type="boolean" access="r"><cocoa key="isActive"/></property>
+			<property name="version" code="vers" type="text" access="r"/>
+			<element type="document"><cocoa key="scriptDocuments"/></element>
+		</class>
+		<class name="document" code="docu" description="A tab. The first one is the one in front.">
+			<cocoa class="VisionaireDocument"/>
+			<property name="id" code="ID  " type="integer" access="r"><cocoa key="uniqueID"/></property>
+			<property name="name" code="pnam" type="text" access="r"/>
+			<property name="path" code="ppth" type="text" access="r"/>
+			<property name="modified" code="imod" type="boolean" access="r"/>
+			<property name="contents" code="pcnt" type="text"><cocoa key="contents"/></property>
+			<property name="selected text" code="Sele" type="text"><cocoa key="selectedText"/></property>
+			<property name="selected range" code="SeRa" description="Where it begins, from 0, and how long it is."><type type="integer" list="yes"/><cocoa key="selectedRange"/></property>
+			<property name="syntax" code="Synt" type="text"/>
+			<property name="line ending" code="LiEn" type="text" description="LF, CRLF, CR"><cocoa key="lineEnding"/></property>
+			<property name="text encoding" code="Enco" type="text" access="r"><cocoa key="textEncoding"/></property>
+			<property name="tab width" code="TabW" type="integer"><cocoa key="tabWidth"/></property>
+			<property name="indenting with spaces" code="InSp" type="boolean"><cocoa key="spaces"/></property>
+			<property name="wrapping lines" code="Wrap" type="boolean"><cocoa key="wraps"/></property>
+			<responds-to command="save"><cocoa method="saveByScript:"/></responds-to>
+			<responds-to command="close"><cocoa method="closeByScript:"/></responds-to>
+		</class>
+	</suite>
+</dictionary>
