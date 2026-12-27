@@ -18,8 +18,8 @@ C = {
     "teal": ("6FF0DC", "14A8C8", "0B3F66"),
 }
 ICONS = {
-    # Everything unfolds from one place at the left, as code does.
-    "fold": ((.26, .5), [(.62, 0), (1, .3), (1, .7), (.62, 1)], ["violet", "indigo", "teal", "pink"]),
+    # A view that opens upwards, and the V of the name: the left seam goes right through.
+    "view": ((.52, .74), [(.6605, 1), (.12, 0), (.92, 0)], ["pink", "amber", "violet"]),
 }
 CORNERS = [(1, 0), (1, 1), (0, 1), (0, 0)]
 

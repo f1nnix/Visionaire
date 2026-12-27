@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="c0" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFA6D8"/><stop offset="0.5" stop-color="#E22C94"/><stop offset="1" stop-color="#650A50"/></linearGradient>
+    <linearGradient id="c1" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFE7A0"/><stop offset="0.5" stop-color="#FFA51F"/><stop offset="1" stop-color="#A34700"/></linearGradient>
+    <linearGradient id="c2" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#D3A8FF"/><stop offset="0.5" stop-color="#8A3BE8"/><stop offset="1" stop-color="#33116F"/></linearGradient>
+    <radialGradient id="shine" cx=".25" cy=".05" r=".8"><stop offset="0" stop-color="#FFF" stop-opacity="0.3"/><stop offset="0.6" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="s0" gradientUnits="userSpaceOnUse" x1="644.3" y1="924.0" x2="528.48" y2="709.76"><stop offset="0" stop-color="#FFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF" stop-opacity="0.3"/></linearGradient>
+    <linearGradient id="s1" gradientUnits="userSpaceOnUse" x1="198.9" y1="100.0" x2="528.48" y2="709.76"><stop offset="0" stop-color="#FFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF" stop-opacity="0.3"/></linearGradient>
+    <linearGradient id="s2" gradientUnits="userSpaceOnUse" x1="858.1" y1="100.0" x2="528.48" y2="709.76"><stop offset="0" stop-color="#FFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF" stop-opacity="0.3"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.5"/><stop offset="0.5" stop-color="#FFF" stop-opacity="0.06"/><stop offset="1" stop-color="#FFF" stop-opacity="0.2"/></linearGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="22"/><feOffset dy="22"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer></filter>
+  </defs>
+  <g>
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="#33116F" filter="url(#shadow)"/>
+    <g clip-path="url(#tile)">
+    <path fill="url(#c0)" d="M528.5 709.8 L644.3 924.0 L100.0 924.0 L100.0 100.0 L198.9 100.0Z"/>
+    <path fill="url(#c1)" d="M528.5 709.8 L198.9 100.0 L858.1 100.0Z"/>
+    <path fill="url(#c2)" d="M528.5 709.8 L858.1 100.0 L924.0 100.0 L924.0 924.0 L644.3 924.0Z"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#shine)"/>
+    <path stroke="url(#s0)" stroke-width="6.0" d="M644.3 924.0 L528.5 709.8"/>
+    <path stroke="url(#s1)" stroke-width="6.0" d="M198.9 100.0 L528.5 709.8"/>
+    <path stroke="url(#s2)" stroke-width="6.0" d="M858.1 100.0 L528.5 709.8"/>
+    </g>
+    <rect x="102" y="102" width="820" height="820" rx="184" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  </g>
+</svg>

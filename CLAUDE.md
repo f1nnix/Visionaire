@@ -49,4 +49,4 @@ The interface follows Islands, the look shared by our programs: `../islands`. Be
 - What this program does its own way:
   - The bar over the text names the file and its folder; tabs are under it, and only when there are two.
   - Comments are stronger than `faint`: they are read, not passed over.
-  - The icon's cut is `macos/Icon/cut.py`: everything unfolds from one place at the left.
+  - The icon's cut is `macos/Icon/cut.py`: three facets, and the bright one is a view that opens and the V of the name. A letter made by the cut itself, where the guide wants none.

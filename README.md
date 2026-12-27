@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="macos/Icon/fold.svg" width="128" height="128" alt="">
+  <img src="macos/Icon/view.svg" width="128" height="128" alt="">
 </p>
 
 <h1 align="center">Visionaire</h1>

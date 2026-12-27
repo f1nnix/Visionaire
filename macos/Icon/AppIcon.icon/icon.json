@@ -1,17 +1,17 @@
 {
   "fill": {
-    "solid": "extended-srgb:0.14118,0.10980,0.43137,1.00000"
+    "solid": "extended-srgb:0.20000,0.06667,0.43529,1.00000"
   },
   "groups": [
     {
       "layers": [
         {
           "glass": false,
-          "image-name": "Fold.svg",
-          "name": "Fold"
+          "image-name": "View.svg",
+          "name": "View"
         }
       ],
-      "name": "Fold",
+      "name": "View",
       "shadow": {
         "kind": "none",
         "opacity": 0
