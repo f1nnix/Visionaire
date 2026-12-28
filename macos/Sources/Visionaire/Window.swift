@@ -22,6 +22,11 @@ final class EditorWindow: NSWindow {
     override var canBecomeKey: Bool { !App.shared.pretendsKeys }
     override var canBecomeMain: Bool { !App.shared.pretendsKeys }
 
+    // And it keeps its size on a screen that is smaller, as a build server's is.
+    override func constrainFrameRect(_ frame: NSRect, to screen: NSScreen?) -> NSRect {
+        App.shared.pretendsKeys ? frame : super.constrainFrameRect(frame, to: screen)
+    }
+
     private(set) var lastKey: NSEvent?
     override func sendEvent(_ e: NSEvent) {
         if e.type == .keyDown { lastKey = e }

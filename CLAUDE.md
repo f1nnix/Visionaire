@@ -22,12 +22,19 @@ macos/test.sh [part …]                # the program tries itself; parts are in
 macos/test.sh perf                    # numbers; needs the release build
 core/t.sh visionaire-text             # tests of one crate
 macos/bundle.sh [--release]           # target/Visionaire.app
+macos/package.sh                      # macos/build/dist/Visionaire-<version>.dmg
 ```
 
 - `test.sh` uses folders, a pasteboard and settings of its own, never takes the focus, and answers no dialog: a question nobody waited for is a failure. AppleScript is tried when the bundle is there; build it again first.
 - Pictures are in `$VISIONAIRE_TMP/shots`. Look at them after a change of the look.
 - `VISIONAIRE_LANGUAGE=ru macos/test.sh`, then `grep "NO WORD"` in `out.txt` of the parts: words without a translation.
 - Exceptions of Objective-C stop the program in tests. Without that AppKit goes on with a broken state, and it falls somewhere else.
+
+## Releases
+
+- Pushes to `main` are tested, built and signed by GitHub Actions (`.github/workflows/ci.yml`). A tag `v<version>` is also notarized and released; the version is in `core/Cargo.toml`.
+- The app in the image is the one that went through `test.sh`, in English and in Russian. Its pictures and reports are in the run's `Visionaire-tests`.
+- Secrets are put there by a person with `macos/set-secrets.sh`.
 
 ## Rules
 

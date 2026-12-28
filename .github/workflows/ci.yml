@@ -1,0 +1,191 @@
+# Every push and pull request that touches the app: the core's tests and
+# clippy, the app signed and packed into a disk image, and that very app
+# trying itself through macos/test.sh, in English and in Russian. A tag
+# v<version> also sends the image through Apple's notary service and makes a
+# GitHub release of it; "Run workflow" with the box ticked notarizes without a
+# release.
+#
+# Signing reads five secrets of the repository (Settings, Secrets and
+# variables, Actions), named as in Sunderstone; macos/set-secrets.sh puts them
+# there. Without them the image is signed for the runner only, and a tag fails.
+#
+#   MACOS_CERTIFICATE           the "Developer ID Application" certificate
+#                               with its key, a .p12 in base64
+#   MACOS_CERTIFICATE_PASSWORD  the password of that .p12
+#   MACOS_NOTARY_KEY            an App Store Connect API key, a .p8 in base64
+#   MACOS_NOTARY_KEY_ID         its Key ID
+#   MACOS_NOTARY_ISSUER_ID      the Issuer ID over the list of keys
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths: ["core/**", "macos/**", "!**.md", ".github/workflows/ci.yml"]
+  pull_request:
+    paths: ["core/**", "macos/**", "!**.md", ".github/workflows/ci.yml"]
+  workflow_dispatch:
+    inputs:
+      notarize:
+        description: Notarize the disk image
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  CARGO_TERM_COLOR: always
+
+jobs:
+  app:
+    name: Tests and the Mac build
+    # The Mac mini, in ~/actions-runners. GitHub has Xcode 27 as xcode-27.
+    runs-on: mac-mini
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The tag is the app's version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' core/Cargo.toml)
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::the tag is $GITHUB_REF_NAME, the version in core/Cargo.toml is $version"; exit 1; }
+
+      - name: Which secrets are here
+        id: secrets
+        env:
+          CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          NOTARY_KEY: ${{ secrets.MACOS_NOTARY_KEY }}
+          RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.notarize }}
+        run: |
+          sign=no; notarize=no
+          [ -z "$CERTIFICATE" ] || sign=yes
+          [ -z "$NOTARY_KEY" ] || [ "$sign" = no ] || [ "$RELEASE" != true ] || notarize=yes
+          echo "sign=$sign" >> "$GITHUB_OUTPUT"
+          echo "notarize=$notarize" >> "$GITHUB_OUTPUT"
+          echo "signing: $sign, notarizing: $notarize"
+          if [ "$RELEASE" = true ] && [ "$notarize" = no ]; then
+            echo "::error::a release needs the signing secrets, see the top of ci.yml"; exit 1
+          fi
+          [ "$sign" = yes ] || echo "::warning::no signing secrets: the disk image is only good for tests"
+
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy --no-self-update --target aarch64-apple-darwin
+          dirname "$(rustup which --toolchain stable cargo)" >> "$GITHUB_PATH"
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+
+      - name: Core tests
+        working-directory: core
+        run: cargo test --locked --workspace
+
+      - name: Clippy
+        working-directory: core
+        run: cargo clippy --locked --workspace --all-targets --keep-going -- -D warnings
+
+      - name: The certificate
+        if: steps.secrets.outputs.sign == 'yes'
+        env:
+          CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          # Lives as long as the runner, so its password is made up here.
+          password=$(uuidgen)
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          echo "$CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign -f pkcs12
+          rm -f "$RUNNER_TEMP/certificate.p12"
+          # Or codesign asks in a dialog nobody sees.
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          identity=$(security find-identity -v -p codesigning "$keychain" | awk '/Developer ID Application/ { print $2; exit }')
+          [ -n "$identity" ] || { echo "::error::no Developer ID Application certificate in MACOS_CERTIFICATE"; exit 1; }
+          echo "MACOS_IDENTITY=$identity" >> "$GITHUB_ENV"
+
+      - name: The notary's key
+        if: steps.secrets.outputs.notarize == 'yes'
+        env:
+          NOTARY_KEY: ${{ secrets.MACOS_NOTARY_KEY }}
+        run: |
+          (umask 077 && echo "$NOTARY_KEY" | base64 --decode > "$RUNNER_TEMP/notary.p8")
+          echo "NOTARY_KEY_FILE=$RUNNER_TEMP/notary.p8" >> "$GITHUB_ENV"
+
+      - name: Build, sign, pack
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          NOTARY_KEY_ID: ${{ secrets.MACOS_NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.MACOS_NOTARY_ISSUER_ID }}
+        run: macos/package.sh
+
+      - name: Remove the keys
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/notary.p8"
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2> /dev/null || true
+
+      # The very app that is in the image.
+      - name: The app itself
+        env:
+          VISIONAIRE_BIN: ${{ github.workspace }}/target/Visionaire.app/Contents/MacOS/Visionaire
+          JOBS: "3"
+          LIMIT: "120"
+        run: |
+          bad=0
+          for language in en ru; do
+            echo "== $language"
+            VISIONAIRE_TMP="$RUNNER_TEMP/tests-$language" VISIONAIRE_LANGUAGE=$language macos/test.sh || bad=1
+          done
+          ! grep -h "NO WORD" "$RUNNER_TEMP"/tests-ru/*/out.txt | sort -u | grep . || { echo "::error::words without a translation"; bad=1; }
+          exit $bad
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Visionaire-tests
+          path: |
+            ${{ runner.temp }}/tests-*/shots/
+            ${{ runner.temp }}/tests-*/*/report.txt
+            ${{ runner.temp }}/tests-*/*/out.txt
+            ${{ runner.temp }}/tests-*/*/sample.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Visionaire-dmg
+          path: macos/build/dist/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Release
+    needs: app
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Visionaire-dmg
+          path: dist
+      - name: Publish the disk image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.dmg --verify-tag --title "Visionaire ${GITHUB_REF_NAME#v}" --generate-notes \
+            || gh release upload "$GITHUB_REF_NAME" dist/*.dmg --clobber

@@ -2,6 +2,8 @@
 # Builds target/Visionaire.app.
 #   macos/bundle.sh            for work: quick to build, slower to run
 #   macos/bundle.sh --release  for use
+# MACOS_IDENTITY is a certificate to sign with, BUILD_NUMBER the build's number:
+# package.sh says more.
 set -eu
 cd "$(dirname "$0")"
 profile=debug
@@ -42,7 +44,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
   <key>CFBundleIconName</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$version</string>
-  <key>CFBundleVersion</key><string>$version</string>
+  <key>CFBundleVersion</key><string>${BUILD_NUMBER:-1}</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleLocalizations</key><array><string>en</string><string>ru</string></array>
   <key>LSMinimumSystemVersion</key><string>26.0</string>
@@ -102,6 +104,12 @@ cat > "$app/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-codesign --force --sign "${MACOS_IDENTITY:--}" --identifier "$id" "$app" 2> /dev/null
+# A release is hardened, or the notary service refuses it; signed for this Mac
+# only it is too, so that tests try what others get. The entitlement lets
+# scripts from the menu control other programs.
+set --
+[ $profile = debug ] || set -- --options runtime --entitlements Bundle/Visionaire.entitlements
+[ -z "${MACOS_IDENTITY:-}" ] || set -- "$@" --timestamp
+said=$(codesign --force "$@" --sign "${MACOS_IDENTITY:--}" --identifier "$id" "$app" 2>&1) || { echo "$said" >&2; exit 1; }
 codesign --verify --strict "$app"
 echo "$(cd "$app" && pwd)"
