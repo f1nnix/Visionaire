@@ -46,8 +46,9 @@ env:
 jobs:
   app:
     name: Tests and the Mac build
-    # The Mac mini, in ~/actions-runners. GitHub has Xcode 27 as xcode-27.
-    runs-on: mac-mini
+    # The Mac mini, in ~/actions-runners. A pull request may be a stranger's
+    # code, so it goes to the one image of GitHub with Xcode 27.
+    runs-on: ${{ github.event_name == 'pull_request' && 'xcode-27' || 'mac-mini' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -169,6 +170,11 @@ jobs:
           path: macos/build/dist/*.dmg
           if-no-files-found: error
           retention-days: 14
+
+      # The Mac mini keeps its folder, and Spotlight would find a second app.
+      - name: Remove the app
+        if: always()
+        run: rm -rf target/Visionaire.app
 
   release:
     name: Release
