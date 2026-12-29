@@ -18,7 +18,9 @@
 
 ## Install
 
-macOS 26 on Apple silicon, Xcode and Rust.
+Take the `.dmg` from the [releases](https://github.com/f1nnix/Visionaire/releases): macOS 26 on Apple silicon, signed and notarized by Apple.
+
+To build it yourself, with Xcode and Rust:
 
 ```sh
 macos/bundle.sh --release
