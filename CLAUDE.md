@@ -1,6 +1,6 @@
 # Visionaire
 
-A code editor for the Mac. CotEditor is the measure of what it can do; speed is what it is for.
+A code editor for the Mac. Speed is what it is for.
 
 ## Parts
 
@@ -10,7 +10,7 @@ A code editor for the Mac. CotEditor is the measure of what it can do; speed is 
 - `core/visionaire-ffi` — what Swift sees (UniFFI).
 - `core/languages` — all syntaxes, one line of JSON each, made by `build.py`.
 - `macos` — the shell in AppKit. `EditorPane` places a layer for each row on the screen, `EditorSpace` takes keys and the pointer, `Window` holds the panels. Settings are SwiftUI.
-- `macos/Sources/Islands` — a copy of `../islands`; it is changed there, not here.
+- `macos/Sources/Islands` — sizes, colours, type and times of the look. It is made elsewhere and never edited here; no number of the look is written by hand.
 
 A command goes from a menu, a key or the palette through `App.send(id, arg)` to `run.rs`. What comes back is a list of `Act`; `App.run` does them and draws once.
 
@@ -30,12 +30,6 @@ macos/package.sh                      # macos/build/dist/Visionaire-<version>.dm
 - `VISIONAIRE_LANGUAGE=ru macos/test.sh`, then `grep "NO WORD"` in `out.txt` of the parts: words without a translation.
 - Exceptions of Objective-C stop the program in tests. Without that AppKit goes on with a broken state, and it falls somewhere else.
 
-## Releases
-
-- Pushes to `main` are tested, built and signed by GitHub Actions (`.github/workflows/ci.yml`). A tag `v<version>` is also notarized and released; the version is in `core/Cargo.toml`.
-- The app in the image is the one that went through `test.sh`, in English and in Russian. Its pictures and reports are in the run's `Visionaire-tests`.
-- Secrets are put there by a person with `macos/set-secrets.sh`.
-
 ## Rules
 
 - A keystroke, a scroll, a tab: 8 ms at most in the middle of the numbers of `test.sh perf`, also in 100 MB and in one line of 9 MB. Measure before and after a change in `view.rs`, `measure.rs`, `frame.rs`, `EditorPane.swift`.
@@ -45,15 +39,3 @@ macos/package.sh                      # macos/build/dist/Visionaire-<version>.dm
 - Text on the screen is English in the code, `L("…")` in Swift and `t("…")` in Rust; Russian is in `core/visionaire-app/strings/ru.json`, plurals as `one|few|many`.
 - A closure given to a system API that calls it on another thread is `@Sendable`, or the program falls.
 - Inside `Motion.move` AppKit moves some views step by step: a frame read back at once is the old one. Take it from the values you set.
-
-## Look
-
-The interface follows Islands, the look shared by our programs: `../islands`. Before any change in how something looks or moves, read `../islands/SKILL.md` and the parts of its guide the change touches.
-
-- Sizes, colours, type and times come from its tokens (the Swift package `Islands`, `tokens.css` or `resolved.json`); none is written by hand.
-- The theme at the start is Facets.
-- A screen is ready when pictures of the running program, light and dark, pass `../islands/guide/checklist.md`.
-- What this program does its own way:
-  - The bar over the text names the file and its folder; tabs are under it, and only when there are two.
-  - Comments are stronger than `faint`: they are read, not passed over.
-  - The icon's cut is `macos/Icon/cut.py`: three facets, and the bright one is a view that opens and the V of the name. A letter made by the cut itself, where the guide wants none.
