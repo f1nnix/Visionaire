@@ -154,6 +154,10 @@ import Islands
             let down = mouse(right ? .rightMouseDown : .leftMouseDown, p, win, n, mods)
             if w.window === win, w.clicked(down) { NSApp.discardEvents(matching: .any, before: nil); break }
             win.sendEvent(down)
+            // What nobody read goes there at once. No real button is down, and
+            // when the system looks, as it does when a display changes, it
+            // ends the press: what comes later is lost.
+            while let e = NSApp.nextEvent(matching: [.leftMouseDragged, .leftMouseUp, .rightMouseDragged, .rightMouseUp], until: .distantPast, inMode: .default, dequeue: true) { NSApp.sendEvent(e) }
             await settle(12)
         }
         await settle(20)

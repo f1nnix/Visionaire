@@ -29,7 +29,9 @@ cp ../core/languages/NOTICE ../core/languages/LICENSE-APACHE "$app/Contents/Reso
 mkdir "$app/Contents/Resources/en.lproj" "$app/Contents/Resources/ru.lproj"
 echo '"Open in Visionaire" = "Открыть в Visionaire";' > "$app/Contents/Resources/ru.lproj/ServicesMenu.strings"
 echo '"Open in Visionaire" = "Open in Visionaire";' > "$app/Contents/Resources/en.lproj/ServicesMenu.strings"
-xcrun actool Icon/AppIcon.icon --compile "$app/Contents/Resources" --platform macosx --minimum-deployment-target 26.0 --app-icon AppIcon --output-partial-info-plist /dev/null > /dev/null
+# Whole paths: a service of Xcode does this, and it may have been started in another folder.
+said=$(xcrun actool "$PWD/Icon/AppIcon.icon" --compile "$(cd "$app" && pwd)/Contents/Resources" --platform macosx --minimum-deployment-target 26.0 --app-icon AppIcon --output-partial-info-plist /dev/null) || { echo "$said" >&2; exit 1; }
+[ -f "$app/Contents/Resources/Assets.car" ] || { echo "error: no icon: $said" >&2; exit 1; }
 
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
